@@ -8,6 +8,7 @@ import com.seattlesolvers.solverslib.gamepad.GamepadEx
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx
 import org.firstinspires.ftc.teamcode.subsystems.Subsystems.Catapult.Catapult
 import org.firstinspires.ftc.teamcode.subsystems.Subsystems.Catapult.CatapultConstants
+import org.firstinspires.ftc.teamcode.subsystems.Subsystems.Chasis.TankDrive
 import org.firstinspires.ftc.teamcode.subsystems.Subsystems.Intake.Intake
 import org.firstinspires.ftc.teamcode.subsystems.Subsystems.Intake.IntakeConstants
 import org.firstinspires.ftc.teamcode.subsystems.Subsystems.IntakePatita.IntakePatita
@@ -26,11 +27,14 @@ class Superstructure (val hardwareMap: HardwareMap) {
     lateinit var intakePatita: IntakePatita
     lateinit var intake: Intake
 
+    lateinit var tank: TankDrive
+
     init {
 
         catapult = Catapult(hardwareMap)
         intakePatita = IntakePatita(hardwareMap)
         intake = Intake(hardwareMap)
+        tank = TankDrive (hardwareMap, )
     }
 
     fun enableintakeCMD(): Command {
