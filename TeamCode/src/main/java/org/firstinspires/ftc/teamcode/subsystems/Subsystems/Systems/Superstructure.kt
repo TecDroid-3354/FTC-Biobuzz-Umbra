@@ -30,11 +30,11 @@ import org.firstinspires.ftc.teamcode.utils.extensions.onTrue
 
 class Superstructure (val hardwareMap: HardwareMap,val startingpose: Pose2d) {
 
-    lateinit var catapult: Catapult
-    lateinit var intakePatita: IntakePatita
-    lateinit var intake: Intake
-    lateinit var chasis: TankDrive
-    lateinit var imu: IMU
+    var catapult: Catapult
+    var intakePatita: IntakePatita
+    var intake: Intake
+    var chasis: TankDrive
+    var imu: IMU
 
     lateinit var tank: TankDrive
 
@@ -43,9 +43,6 @@ class Superstructure (val hardwareMap: HardwareMap,val startingpose: Pose2d) {
         catapult =   Catapult(hardwareMap)
         intakePatita = IntakePatita(hardwareMap)
         intake = Intake(hardwareMap)
-<<<<<<< HEAD
-        tank = TankDrive (hardwareMap, )
-=======
         imu = hardwareMap.get(IMU::class.java, "imu")
         val revHubOrientationOnRobot = RevHubOrientationOnRobot(
             RevHubOrientationOnRobot.LogoFacingDirection.LEFT,
@@ -59,7 +56,7 @@ class Superstructure (val hardwareMap: HardwareMap,val startingpose: Pose2d) {
     fun getAngle(): Angle {
         return Angle.fromDegrees(AngleUnit.normalizeDegrees(imu.robotYawPitchRollAngles.getYaw(
             AngleUnit.DEGREES)))
->>>>>>> 35079e093ceb6c94e34bfd616d70ddc15231b477
+
     }
 
     fun enableintakeCMD(): Command {

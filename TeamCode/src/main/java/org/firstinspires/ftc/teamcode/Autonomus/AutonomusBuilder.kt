@@ -8,6 +8,11 @@ import com.seattlesolvers.solverslib.command.InstantCommand
 import com.seattlesolvers.solverslib.gamepad.GamepadEx
 import org.firstinspires.ftc.teamcode.Robot
 import org.firstinspires.ftc.teamcode.utils.Alliance
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp
+import com.qualcomm.robotcore.hardware.DcMotor
+import com.qualcomm.robotcore.hardware.DcMotorEx
+
 
 /**
  * The following class was created with the objective of serving as a template for an autonomous routine.
@@ -38,7 +43,7 @@ open class AutonomousBuilder(private val alliance: Alliance): CommandOpMode() {
         // TODO Initialize the instance of your org.firstinspires.ftc.teamcode.autonomous.paths.examplePaths.Paths class
 
         // TODO Set starting pose based on the autonomous to follow. Replace the empty Pose.
-        robot.initAuto(Pose(0.0, 0.0))
+        robot.initAuto(Pose(55.8 , 2.8))
 
         // Chain commands inside the autonomous command //
         // TODO IMPORTANT. Fill out the requirements of each command nested in here, if not, the robot won't follow any path.
@@ -46,6 +51,7 @@ open class AutonomousBuilder(private val alliance: Alliance): CommandOpMode() {
             // TODO Write here your commands
         )
     }
+
 
     // Executed indefinitely after the init button is pressed
     override fun initialize_loop() {

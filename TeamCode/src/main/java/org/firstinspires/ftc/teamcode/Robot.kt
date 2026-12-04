@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap
 import com.seattlesolvers.solverslib.command.Command
 import com.seattlesolvers.solverslib.command.InstantCommand
 import com.seattlesolvers.solverslib.gamepad.GamepadEx
+import com.seattlesolvers.solverslib.geometry.Pose2d
 import org.firstinspires.ftc.robotcore.external.Telemetry
 import org.firstinspires.ftc.teamcode.subsystems.Subsystems.Intake.Intake
 import org.firstinspires.ftc.teamcode.subsystems.Subsystems.IntakePatita.IntakePatita
@@ -41,11 +42,11 @@ class Robot(
     /* Declare your subsystems here */
     lateinit var shooterRoller: ShooterRoller
     lateinit var intakePatita : IntakePatita
-  lateinit var intake: Intake
-  val superstructure: Superstructure
+    lateinit var intake: Intake
+    val superstructure: Superstructure
 
     init {
-        superstructure = Superstructure(hardwareMap)
+        superstructure = Superstructure(hardwareMap, Pose2d())
         subsystemInitialization()
          }
 
