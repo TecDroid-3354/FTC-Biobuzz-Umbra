@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.hardware.ImuOrientationOnRobot
 import com.seattlesolvers.solverslib.command.Command
 import com.seattlesolvers.solverslib.command.InstantCommand
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup
+import com.seattlesolvers.solverslib.command.WaitCommand
 import com.seattlesolvers.solverslib.gamepad.GamepadEx
 import com.seattlesolvers.solverslib.geometry.Pose2d
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx
@@ -31,17 +32,15 @@ import org.firstinspires.ftc.teamcode.utils.extensions.onTrue
 class Superstructure (val hardwareMap: HardwareMap,val startingpose: Pose2d) {
 
     var catapult: Catapult
-    var intakePatita: IntakePatita
+    //var intakePatita: IntakePatita
     var intake: Intake
     var chasis: TankDrive
     var imu: IMU
 
-    lateinit var tank: TankDrive
-
     init {
 
         catapult =   Catapult(hardwareMap)
-        intakePatita = IntakePatita(hardwareMap)
+        //intakePatita = IntakePatita(hardwareMap)
         intake = Intake(hardwareMap)
         imu = hardwareMap.get(IMU::class.java, "imu")
         val revHubOrientationOnRobot = RevHubOrientationOnRobot(
@@ -64,25 +63,33 @@ class Superstructure (val hardwareMap: HardwareMap,val startingpose: Pose2d) {
     }
     fun disableintakeCMD(): Command {
         return InstantCommand({ intake.disableintake() })
-
+    }
+    fun enableindexerCMD(): Command{
+        return InstantCommand({intake.enableindexer()})
+    }
+    fun disableindexerCMD(): Command{
+        return InstantCommand({intake.disableindexer() })
     }
     fun raisePatitaCMD(): Command {
-        return InstantCommand({ intakePatita.IntakeDeployAngle(IntakePatitaConstants.Mechanical.DEPLOY_ANGLE) })
+        return InstantCommand({ /*intakePatita.IntakeDeployAngle(IntakePatitaConstants.Mechanical.DEPLOY_ANGLE) */})
     }
 
     fun closePatitaCMD(): Command {
-        return InstantCommand({ intakePatita.IntakeDeployAngle(IntakePatitaConstants.Mechanical.UNLOADED_ANGLE) })
+        return InstantCommand({/* intakePatita.IntakeDeployAngle(IntakePatitaConstants.Mechanical.UNLOADED_ANGLE)*/ })
     }
 
-    fun intakePollenSequence(): SequentialCommandGroup {
+    fun intakeSequence(): SequentialCommandGroup {
         return SequentialCommandGroup(
-            raisePatitaCMD(),
+            enableindexerCMD(),
             enableintakeCMD()
         )
     }
-    fun stopIntakePollenSequence(): SequentialCommandGroup {
-        return SequentialCommandGroup(closePatitaCMD(), disableintakeCMD())
+    fun stopIntakeSequence(): SequentialCommandGroup {
+        return SequentialCommandGroup(disableindexerCMD(), disableintakeCMD())
     }
+
+
+
     fun setVelocity(velocity: AngularVelocity){
     }
     fun enableCatapultCMD() : Command {
@@ -92,13 +99,13 @@ class Superstructure (val hardwareMap: HardwareMap,val startingpose: Pose2d) {
         return InstantCommand({ catapult.setVelocity(AngularVelocity.fromRps(0.0))})
     }
     fun shootSequence (): SequentialCommandGroup{
-        return SequentialCommandGroup(enableintakeCMD(),enableCatapultCMD())
+        return SequentialCommandGroup(enableintakeCMD(), enableindexerCMD(), WaitCommand(3000), enableCatapultCMD())
     }
     fun stopShootSequence(): SequentialCommandGroup{
-        return SequentialCommandGroup(disableintakeCMD(),disableCatapultCMD())
+        return SequentialCommandGroup(disableintakeCMD(),disableindexerCMD(),disableCatapultCMD())
     }
-
 }
+
 
 
 

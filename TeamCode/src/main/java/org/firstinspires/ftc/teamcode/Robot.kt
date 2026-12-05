@@ -24,6 +24,7 @@ import org.firstinspires.ftc.teamcode.utils.extensions.onTrue
 import org.firstinspires.ftc.teamcode.utils.extensions.rightTrigger
 import org.firstinspires.ftc.teamcode.utils.extensions.a
 import org.firstinspires.ftc.teamcode.utils.extensions.b
+import org.firstinspires.ftc.teamcode.utils.extensions.leftTrigger
 import org.firstinspires.ftc.teamcode.utils.extensions.onFalse
 import org.firstinspires.ftc.teamcode.utils.extensions.onTrue
 import org.firstinspires.ftc.teamcode.utils.extensions.x
@@ -66,21 +67,25 @@ class Robot(
 
         // Build Commands:
         // controller.button().onTrue(Command)
-        controller.y()
-            .onTrue (InstantCommand({ superstructure.intakePollenSequence() }))
-            .onFalse  (InstantCommand( { superstructure.stopIntakePollenSequence() } ))
+        //controller.y()
+           // .onTrue (InstantCommand({ superstructure.intakePollenSequence() }))
+            //.onFalse  (InstantCommand( { superstructure.stopIntakePollenSequence() } ))
         controller.rightTrigger()
             .onTrue (InstantCommand({ superstructure.shootSequence()}))
             .onFalse  (InstantCommand( { superstructure.stopShootSequence()}))
-        controller.x()
+        controller.leftTrigger()
             .onTrue(InstantCommand({superstructure.raisePatitaCMD()}))
             .onFalse(InstantCommand({superstructure.closePatitaCMD()}))
-        controller.a()
+        controller.x()
             .onTrue(InstantCommand({superstructure.enableintakeCMD()}))
             .onFalse(InstantCommand({superstructure.disableintakeCMD()}))
         controller.b()
             .onTrue(InstantCommand({superstructure.enableCatapultCMD()}))
             .onFalse(InstantCommand({superstructure.disableCatapultCMD()}))
+        controller.a()
+            .onTrue(InstantCommand({superstructure.intakeSequence()}))
+            .onFalse(InstantCommand({superstructure.stopIntakeSequence()}))
+
             }
     /* Initialize your auto commands here, set chassis alliance and starting pose */
     override fun initAuto(startingPose: Pose) {

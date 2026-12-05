@@ -1,16 +1,18 @@
 package org.firstinspires.ftc.teamcode.subsystems.Subsystems.Intake
 
-import com.qualcomm.robotcore.hardware.DcMotor
-import com.seattlesolvers.solverslib.hardware.motors.Motor
-
 object IntakeConstants {
     object Identification {
-        val intakeMotorID = "intakemotor"
+
+        val intakeMotorID = "intakeMotor"
+        val intakeMotorID1 = "intakeMotor2"
+        val indexerMotorID = "indexerMotor"
+        val indexerMotorID2 = "indexerMotor2"
     }
 
     object Configuration{
-         val isMotorInverted: Boolean = true
-        val zeroPowerBehavior: Motor.ZeroPowerBehavior = Motor.ZeroPowerBehavior.FLOAT
-        val runMode: Motor.RunMode = Motor.RunMode.RawPower
+         val isServoIntake1Inverted: Boolean = true
+        val isServoIntake2Inverted: Boolean = false
+        val isServoIndexer1Inverted: Boolean = true
+        val isServoIndexer2Inverted: Boolean = false
         }
     }
