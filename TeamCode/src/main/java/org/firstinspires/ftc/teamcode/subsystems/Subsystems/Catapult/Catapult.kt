@@ -15,47 +15,47 @@ import org.firstinspires.ftc.teamcode.utils.extensions.rightTrigger
 
 class Catapult(hardwareMap: HardwareMap): SubsystemBase() {
 
-    private val rightMotor: MotorEx
-    private val leftMotor: MotorEx
+    private val rightMotorCatapult: MotorEx
+    private val leftMotorCatapult: MotorEx
 
 
     init {
-        leftMotor=  MotorEx(hardwareMap, CatapultConstants.Identification.leftMotorID)
-        leftMotor.setInverted(CatapultConstants.Configuration.leftInverted)
-        leftMotor.setRunMode(CatapultConstants.Configuration.runMode)
-        leftMotor.setZeroPowerBehavior(CatapultConstants.Configuration.zeroPowerBehavior)
+        leftMotorCatapult=  MotorEx(hardwareMap, CatapultConstants.Identification.leftMotorID)
+        leftMotorCatapult.setInverted(CatapultConstants.Configuration.leftInverted)
+        leftMotorCatapult.setRunMode(CatapultConstants.Configuration.runMode)
+        leftMotorCatapult.setZeroPowerBehavior(CatapultConstants.Configuration.zeroPowerBehavior)
 
 
-        rightMotor = MotorEx(hardwareMap, CatapultConstants.Identification.rightMotorID)
-        rightMotor.setInverted(CatapultConstants.Configuration.rightInverted)
-        rightMotor.setRunMode(CatapultConstants.Configuration.runMode)
-        rightMotor.setZeroPowerBehavior(CatapultConstants.Configuration.zeroPowerBehavior)
+        rightMotorCatapult = MotorEx(hardwareMap, CatapultConstants.Identification.rightMotorID)
+        rightMotorCatapult.setInverted(CatapultConstants.Configuration.rightInverted)
+        rightMotorCatapult.setRunMode(CatapultConstants.Configuration.runMode)
+        rightMotorCatapult.setZeroPowerBehavior(CatapultConstants.Configuration.zeroPowerBehavior)
     }
 
 
     private fun setVelocity (velocity: AngularVelocity){
         val limitedVelocity=velocity.rps.coerceIn(-100.00,100.00)
         val velocityInTicks=limitedVelocity * 28.0
-        rightMotor.velocity= velocityInTicks
-        leftMotor.velocity= velocityInTicks
+        rightMotorCatapult.velocity= velocityInTicks
+        leftMotorCatapult.velocity= velocityInTicks
 
 
         }
 
     fun getVelocity(): AngularVelocity{
-        return AngularVelocity(leftMotor.velocity/28.0)
+        return AngularVelocity(leftMotorCatapult.velocity/28.0)
     }
 
     private fun returnToOrigin(){
-        rightMotor.setTargetPosition(CatapultConstants.Positions.returnPosition)
-        rightMotor.setTargetPosition(CatapultConstants.Positions.returnPosition)
-        leftMotor.setTargetPosition(CatapultConstants.Positions.returnPosition)
-        leftMotor.setTargetPosition(CatapultConstants.Positions.returnPosition)
+        rightMotorCatapult.setTargetPosition(CatapultConstants.Positions.returnPosition)
+        rightMotorCatapult.setTargetPosition(CatapultConstants.Positions.returnPosition)
+        leftMotorCatapult.setTargetPosition(CatapultConstants.Positions.returnPosition)
+        leftMotorCatapult.setTargetPosition(CatapultConstants.Positions.returnPosition)
     }
     private fun shoot() {
          setVelocity(AngularVelocity(15.0))//la velocidad no esta definida
-         rightMotor.setTargetPosition(CatapultConstants.Positions.shootPosition)
-         leftMotor.setTargetPosition(CatapultConstants.Positions.shootPosition)
+         rightMotorCatapult.setTargetPosition(CatapultConstants.Positions.shootPosition)
+         leftMotorCatapult.setTargetPosition(CatapultConstants.Positions.shootPosition)
      }
 
     fun shootCMD () : Command {
