@@ -66,19 +66,19 @@ class Robot(
 
         // Build Commands:
         // controller.button().onTrue(Command)
-        controller.a()
+        controller.y()
             .onTrue (InstantCommand({ superstructure.intakePollenSequence() }))
             .onFalse  (InstantCommand( { superstructure.stopIntakePollenSequence() } ))
         controller.rightTrigger()
             .onTrue (InstantCommand({ superstructure.shootSequence()}))
             .onFalse  (InstantCommand( { superstructure.stopShootSequence()}))
-        controller.b()
+        controller.x()
             .onTrue(InstantCommand({superstructure.raisePatitaCMD()}))
             .onFalse(InstantCommand({superstructure.closePatitaCMD()}))
-        controller.x()
+        controller.a()
             .onTrue(InstantCommand({superstructure.enableintakeCMD()}))
             .onFalse(InstantCommand({superstructure.disableintakeCMD()}))
-        controller.y()
+        controller.b()
             .onTrue(InstantCommand({superstructure.enableCatapultCMD()}))
             .onFalse(InstantCommand({superstructure.disableCatapultCMD()}))
             }
