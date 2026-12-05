@@ -7,27 +7,27 @@ import org.firstinspires.ftc.robotcore.external.navigation.Velocity
 import org.firstinspires.ftc.teamcode.utils.AngularVelocity
 
    class Catapult(hardwareMap: HardwareMap): SubsystemBase() {
-        private val rightMotor: MotorEx = MotorEx(hardwareMap, CatapultConstants.Identification.rightMotorID)
-        private val leftMotor: MotorEx = MotorEx(hardwareMap, CatapultConstants.Identification.leftMotorID)
+        private val rightMotorCatapult: MotorEx = MotorEx(hardwareMap, CatapultConstants.Identification.rightMotorID)
+        private val leftMotorCatapult: MotorEx = MotorEx(hardwareMap, CatapultConstants.Identification.leftMotorID)
 
     init {
-        leftMotor.setInverted(CatapultConstants.Configuration.leftInverted)
-                leftMotor.setRunMode(CatapultConstants.Configuration.runMode)
-                leftMotor.setZeroPowerBehavior(CatapultConstants.Configuration.zeroPowerBehavior)
+        leftMotorCatapult.setInverted(CatapultConstants.Configuration.leftInverted)
+                leftMotorCatapult.setRunMode(CatapultConstants.Configuration.runMode)
+                leftMotorCatapult.setZeroPowerBehavior(CatapultConstants.Configuration.zeroPowerBehavior)
 
-                rightMotor.setInverted(CatapultConstants.Configuration.rightInverted)
-                rightMotor.setRunMode(CatapultConstants.Configuration.runMode)
-                rightMotor.setZeroPowerBehavior(CatapultConstants.Configuration.zeroPowerBehavior)
+                rightMotorCatapult.setInverted(CatapultConstants.Configuration.rightInverted)
+                rightMotorCatapult.setRunMode(CatapultConstants.Configuration.runMode)
+                rightMotorCatapult.setZeroPowerBehavior(CatapultConstants.Configuration.zeroPowerBehavior)
             }
 
      fun setVelocity(velocity: AngularVelocity){
          val limitedVelocity = velocity.rps.coerceIn(-100.00, 100.00)
          val velocityInTicks = limitedVelocity * 28.0
-         rightMotor.velocity = velocityInTicks
-         leftMotor.velocity = velocityInTicks
+         rightMotorCatapult.velocity = velocityInTicks
+         leftMotorCatapult.velocity = velocityInTicks
     }
     fun getVelocity(): AngularVelocity{
-        return AngularVelocity(rightMotor.velocity/28.0)
+        return AngularVelocity(rightMotorCatapult.velocity/28.0)
     }
 
 
