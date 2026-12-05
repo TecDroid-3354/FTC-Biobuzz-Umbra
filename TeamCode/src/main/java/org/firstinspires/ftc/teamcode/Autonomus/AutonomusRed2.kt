@@ -58,6 +58,8 @@ open class AutonomousRed2(private val alliance: Alliance): CommandOpMode() {
             robot.superstructure.disableintakeCMD(),
             robot.superstructure.chasis.ramsetCommand(AutoFirstOption.Trajectory.trajectoryFifth),
             robot.superstructure.shootSequence(),
+            WaitCommand(3000),
+            robot.superstructure.stopShootSequence(),
             robot.superstructure.chasis.ramsetCommand(AutoFirstOption.Trajectory.trajectoryEnd)
 
         )
