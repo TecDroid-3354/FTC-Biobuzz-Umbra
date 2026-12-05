@@ -49,18 +49,21 @@ open class AutonomousBlue(private val alliance: Alliance): CommandOpMode() {
         // Chain commands inside the autonomous command //
         // TODO IMPORTANT. Fill out the requirements of each command nested in here, if not, the robot won't follow any path.
         autonomousCommand = SequentialCommandGroup(
-            robot.superstructure.chasis.ramsetCommand(AutoFirstOption.Trajectory.trajectoryStart),
+            robot.superstructure.chasis.ramsetCommand(AutoFirstOptionBlue.Trajectory.trajectoryStart),
             robot.superstructure.shootSequence(),
             WaitCommand(3000),
             robot.superstructure.stopShootSequence(),
             robot.superstructure.enableintakeCMD(),
-            robot.superstructure.chasis.ramsetCommand(AutoFirstOption.Trajectory.trajectorySecond),
-            robot.superstructure.chasis.ramsetCommand(AutoFirstOption.Trajectory.trajectoryThird),
-            robot.superstructure.chasis.ramsetCommand(AutoFirstOption.Trajectory.trajectoryFourth),
+            robot.superstructure.chasis.ramsetCommand(AutoFirstOptionBlue.Trajectory.trajectorySecond),
+            robot.superstructure.chasis.ramsetCommand(AutoFirstOptionBlue.Trajectory.trajectoryThird),
+            robot.superstructure.chasis.ramsetCommand(AutoFirstOptionBlue.Trajectory.trajectoryFourth),
             robot.superstructure.disableintakeCMD(),
-            robot.superstructure.chasis.ramsetCommand(AutoFirstOption.Trajectory.trajectoryFifth),
+            robot.superstructure.chasis.ramsetCommand(AutoFirstOptionBlue.Trajectory.trajectoryFifth),
+            robot.superstructure.chasis.ramsetCommand(AutoFirstOptionBlue.Trajectory.trajectorySixth),
             robot.superstructure.shootSequence(),
-            robot.superstructure.chasis.ramsetCommand(AutoFirstOption.Trajectory.trajectoryEnd)
+            WaitCommand(3000),
+            robot.superstructure.stopShootSequence(),
+            robot.superstructure.chasis.ramsetCommand(AutoFirstOptionBlue.Trajectory.trajectoryEnd)
         )
     }
 
