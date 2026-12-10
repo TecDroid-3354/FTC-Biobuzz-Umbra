@@ -6,11 +6,12 @@ import com.seattlesolvers.solverslib.geometry.Translation2d
 import com.seattlesolvers.solverslib.trajectory.TrajectoryGenerator
 import org.firstinspires.ftc.teamcode.subsystems.Subsystems.Chasis.TankDriveConstants
 
-object AutoFirstOption {
+
+ object AutoFirstOption {
 
     val trajectoryStartPoints = mutableListOf<Pose2d>()
     val secondTrajectoryPoints = mutableListOf<Pose2d>()
-    val thirtdTrajectoryPoints = mutableListOf<Pose2d>()
+    val thirdTrajectoryPoints = mutableListOf<Pose2d>()
     val fourthTrajectoryPoints = mutableListOf<Pose2d>()
     val fifthTrajectoryPoints = mutableListOf<Pose2d>()
     val sixthTrajectoryPoints =  mutableListOf<Pose2d>()
@@ -23,8 +24,8 @@ object AutoFirstOption {
         secondTrajectoryPoints.add(Pose2d(Translation2d(84.91,22.89), Rotation2d(90.0)))
         secondTrajectoryPoints.add(Pose2d(Translation2d(135.36, 5.38), Rotation2d(185.0)))
 
-        thirtdTrajectoryPoints.add(Pose2d(Translation2d(135.36, 5.38), Rotation2d(185.0)))
-        thirtdTrajectoryPoints.add(Pose2d(Translation2d(6.14, 5.38), Rotation2d(270.0)))
+        thirdTrajectoryPoints.add(Pose2d(Translation2d(135.36, 5.38), Rotation2d(185.0)))
+        thirdTrajectoryPoints.add(Pose2d(Translation2d(6.14, 5.38), Rotation2d(270.0)))
 
         fourthTrajectoryPoints. add(Pose2d(Translation2d(6.14, 5.38), Rotation2d(270.0)))
         fourthTrajectoryPoints.add(Pose2d(Translation2d(45.59, 112.89), Rotation2d(67.0)))
@@ -51,7 +52,7 @@ object AutoFirstOption {
             TankDriveConstants.Autonomous.trajectoryConfig
         )
         val trajectoryThird = TrajectoryGenerator.generateTrajectory(
-            thirtdTrajectoryPoints,
+            thirdTrajectoryPoints,
             TankDriveConstants.Autonomous.trajectoryConfig
         )
         val trajectoryFourth = TrajectoryGenerator.generateTrajectory(

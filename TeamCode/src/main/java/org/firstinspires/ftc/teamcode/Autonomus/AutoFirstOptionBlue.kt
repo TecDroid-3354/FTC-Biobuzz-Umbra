@@ -10,7 +10,7 @@ object AutoFirstOptionBlue {
 
     val trajectoryStartPoints = mutableListOf<Pose2d>()
     val secondTrajectoryPoints = mutableListOf<Pose2d>()
-    val thirtdTrajectoryPoints = mutableListOf<Pose2d>()
+    val thirdTrajectoryPoints = mutableListOf<Pose2d>()
     val fourthTrajectoryPoints = mutableListOf<Pose2d>()
     val fifthTrajectoryPoints = mutableListOf<Pose2d>()
     val sixthTrajectoryPoints = mutableListOf<Pose2d>()
@@ -23,8 +23,8 @@ object AutoFirstOptionBlue {
         secondTrajectoryPoints.add(Pose2d(Translation2d(81.75,117.23), Rotation2d(90.0)))
         secondTrajectoryPoints.add(Pose2d(Translation2d(133.19, 134.45), Rotation2d(15.0)))
 
-        thirtdTrajectoryPoints.add(Pose2d(Translation2d(133.19, 134.45), Rotation2d(15.0)))
-        thirtdTrajectoryPoints.add(Pose2d(Translation2d(133.19, 134.45), Rotation2d(15.0)))
+        thirdTrajectoryPoints.add(Pose2d(Translation2d(133.19, 134.45), Rotation2d(15.0)))
+        thirdTrajectoryPoints.add(Pose2d(Translation2d(133.19, 134.45), Rotation2d(15.0)))
 
         fourthTrajectoryPoints. add(Pose2d(Translation2d(133.19, 134.45), Rotation2d(15.0)))
         fourthTrajectoryPoints.add(Pose2d(Translation2d(94.37, 30.03), Rotation2d(250.0)))
@@ -50,7 +50,7 @@ object AutoFirstOptionBlue {
             TankDriveConstants.Autonomous.trajectoryConfig
         )
         val trajectoryThird = TrajectoryGenerator.generateTrajectory(
-            thirtdTrajectoryPoints,
+            thirdTrajectoryPoints,
             TankDriveConstants.Autonomous.trajectoryConfig
         )
         val trajectoryFourth = TrajectoryGenerator.generateTrajectory(
