@@ -42,7 +42,7 @@ open class AutonomousRed2(private val alliance: Alliance): CommandOpMode() {
         // TODO Initialize the instance of your org.firstinspires.ftc.teamcode.autonomous.paths.examplePaths.Paths class
 
         // TODO Set starting pose based on the autonomous to follow. Replace the empty Pose.
-        robot.initAuto(Pose(55.8 , 2.8))
+        robot.initAuto(Pose(56.0,8.0, (90.0)))
 
         // Chain commands inside the autonomous command //
         // TODO IMPORTANT. Fill out the requirements of each command nested in here, if not, the robot won't follow any path.

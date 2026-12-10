@@ -39,12 +39,12 @@ open class AutonomousBlue(private val alliance: Alliance): CommandOpMode() {
     // Executed after the init button is pressed.
     override fun initialize() {
         super.reset()
-        controller = GamepadEx(gamepad1)
+        controller = GamepadEx(gamepad2)
         robot = Robot(alliance, hardwareMap, controller, telemetry)
         // TODO Initialize the instance of your org.firstinspires.ftc.teamcode.autonomous.paths.examplePaths.Paths class
 
         // TODO Set starting pose based on the autonomous to follow. Replace the empty Pose.
-        robot.initAuto(Pose(55.8 , 2.8))
+        robot.initAuto(Pose(81.9,133.1))
 
         // Chain commands inside the autonomous command //
         // TODO IMPORTANT. Fill out the requirements of each command nested in here, if not, the robot won't follow any path.

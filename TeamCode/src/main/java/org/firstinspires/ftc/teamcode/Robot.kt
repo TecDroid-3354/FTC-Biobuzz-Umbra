@@ -41,9 +41,6 @@ class Robot(
     /* Declare your Pedro Pathing's Follower here */
     private lateinit var follower: Follower
     /* Declare your subsystems here */
-    lateinit var shooterRoller: ShooterRoller
-    lateinit var intakePatita : IntakePatita
-    lateinit var intake: Intake
     val superstructure: Superstructure
 
     init {
