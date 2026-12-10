@@ -20,7 +20,7 @@ object AutoFirstOptionBlue {
         trajectoryStartPoints. add(Pose2d(Translation2d(81.9,133.1 ), Rotation2d(-90.0)))
         trajectoryStartPoints. add(Pose2d(Translation2d(81.75,117.23), Rotation2d(-90.0)))
 
-        secondTrajectoryPoints.add(Pose2d(Translation2d(81.75,117.23), Rotation2d(90.0)))
+        secondTrajectoryPoints.add(Pose2d(Translation2d(81.75,117.23), Rotation2d(-90.0)))
         secondTrajectoryPoints.add(Pose2d(Translation2d(133.19, 134.45), Rotation2d(15.0)))
 
         thirdTrajectoryPoints.add(Pose2d(Translation2d(133.19, 134.45), Rotation2d(15.0)))

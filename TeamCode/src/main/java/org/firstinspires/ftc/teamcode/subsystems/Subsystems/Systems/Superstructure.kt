@@ -20,7 +20,6 @@ import org.firstinspires.ftc.teamcode.subsystems.Subsystems.Intake.Intake
 import org.firstinspires.ftc.teamcode.subsystems.Subsystems.Intake.IntakeConstants
 import org.firstinspires.ftc.teamcode.subsystems.Subsystems.IntakePatita.IntakePatita
 import org.firstinspires.ftc.teamcode.subsystems.Subsystems.IntakePatita.IntakePatitaConstants
-import org.firstinspires.ftc.teamcode.subsystems.Subsystems.ShooterRoller.ShooterRoller
 import org.firstinspires.ftc.teamcode.utils.Angle
 import org.firstinspires.ftc.teamcode.utils.AngularVelocity
 import org.firstinspires.ftc.teamcode.utils.devices.OpServoEx
@@ -90,8 +89,6 @@ class Superstructure (val hardwareMap: HardwareMap,val startingpose: Pose2d) {
 
 
 
-    fun setVelocity(velocity: AngularVelocity){
-    }
     fun enableCatapultCMD() : Command {
         return InstantCommand({ catapult.setVelocity(AngularVelocity.fromRps(33.0))})
     }
